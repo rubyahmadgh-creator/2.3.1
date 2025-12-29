@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>لعبة اختيار الحرف الصحيح</title>
+  <link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- شاشة الكلمات مباشرة (زر ابدأ ملغى) -->
+  <section id="words-screen" class="screen">
+    <!-- فيديو فريد أعلى يمين -->
+    <aside class="fareed-video">
+      <video id="fareedVideo"
+             src="https://raw.githubusercontent.com/rubyahmadgh-creator/charecter-faried/main/fareed%20speek%202.mp4"
+             playsinline muted></video>
+    </aside>
+
+    <!-- بطاقة الكلمة الكبيرة في المنتصف -->
+    <div class="word-box">
+      <div id="wordText" class="word-text" aria-label="الكلمة الحالية"></div>
+      <!-- طبقة التراكبات (حروف ملونة + دوائر) -->
+      <div id="overlays" class="overlays" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- شاشة التحفيز -->
+  <section id="reward-screen" class="screen" hidden>
+    <video id="fareedReward"
+           src="https://raw.githubusercontent.com/rubyahmadgh-creator/naqes/main/fareed%20clab.mp4"
+           playsinline muted></video>
+    <audio id="clapAudio"
+           src="https://raw.githubusercontent.com/rubyahmadgh-creator/naqes/main/clab.mp3"></audio>
+    <div class="stars" id="stars"></div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

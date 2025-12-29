@@ -1,0 +1,124 @@
+/* تخطيط عام: كل شيء في المنتصف، وفيديو فريد فقط أعلى يمين */
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Scheherazade New', serif;
+  background: linear-gradient(135deg, #ff9ff3, #feca57, #1dd1a1, #54a0ff);
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.screen {
+  min-height: 100vh;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.screen[hidden] { display: none; }
+
+/* بطاقة الكلمة الكبيرة */
+.word-box {
+  position: relative;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 40px 60px;
+  box-shadow: 0 14px 28px rgba(0,0,0,0.25);
+}
+
+.word-text {
+  font-size: 7rem;                 /* حجم كبير وواضح */
+  line-height: 1.2;
+  color: #222;
+  /* الكلمة نص واحد متصل دون أي التفاف حرفي */
+  white-space: nowrap;
+  position: relative;
+}
+
+/* طبقة التراكبات فوق الكلمة */
+.overlays {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;             /* لا تمنع النقر على الكلمة */
+}
+
+/* تراكب الحرف الأحمر (نكتب نفس الحرف في مكانه) */
+.overlay-letter {
+  position: absolute;
+  color: red;
+  font-family: inherit;
+  font-size: 7rem;
+  line-height: 1.2;
+  /* ظبط محاذاة لتطابق الحرف الأصلي */
+  transform-origin: top left;
+  will-change: transform;
+}
+
+/* دائرة حول الحرف */
+.overlay-circle {
+  position: absolute;
+  border: 4px solid red;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+/* مؤثر الخطأ: وميض أحمر + اهتزاز على الكلمة نفسها */
+.word-text.wrong {
+  animation: flash 0.5s, shake 0.3s;
+}
+@keyframes flash {
+  0%,100% { background: rgba(255, 64, 64, 0.25); }
+  50% { background: transparent; }
+}
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  50% { transform: translateX(8px); }
+  75% { transform: translateX(-8px); }
+  100% { transform: translateX(0); }
+}
+
+/* فيديو فريد أعلى يمين فقط */
+.fareed-video {
+  position: fixed;
+  right: 1rem;
+  top: 1rem;
+  width: 200px;
+  z-index: 10;
+  pointer-events: none;
+}
+.fareed-video video {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+}
+
+/* شاشة التحفيز */
+.reward-screen video {
+  width: 480px;
+  border-radius: 16px;
+}
+
+/* نجوم التحفيز */
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+.star {
+  position: absolute;
+  width: 22px; height: 22px;
+  background: radial-gradient(circle, #fff59d 0%, #fdd835 60%, #fbc02d 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(255, 235, 59, 0.9);
+  animation: fall 3s linear forwards;
+}
+@keyframes fall {
+  to { transform: translateY(100vh); opacity: 0; }
+}
